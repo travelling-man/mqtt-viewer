@@ -57,6 +57,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "unreleased",
+    released: false,
+    date: "In development",
+    headline: "In the next update",
+    intro:
+      "Here's what's landed since 1.3.0. I'll tidy these notes up and give them a version when the update ships.",
+    sections: [
+      {
+        group: "Fixed",
+        title: "Certificate paths in the browser",
+        body: "Certificate paths typed in the Docker version now stay visible and save in full.",
+      },
+    ],
+  },
+  {
     version: "1.3.0",
     released: true,
     date: "December 2026",

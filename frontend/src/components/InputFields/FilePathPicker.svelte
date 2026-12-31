@@ -46,10 +46,12 @@
       } else {
         result = await ChooseDirectory(actionLabel);
       }
-      value = result.slice(1);
-      if (result !== undefined) {
-        onFileChosen(result);
+      // Empty when the dialog was cancelled.
+      if (!result) {
+        return;
       }
+      value = result;
+      onFileChosen(result);
     } catch (e) {
       throw e;
     }
@@ -78,8 +80,12 @@
 
 {#if isServerMode}
   <div class={`flex items-center gap-2 w-full ${disabled ? "opacity-60" : ""}`}>
+    <!-- Unnamed on purpose. Felte skips unnamed inputs, whereas a name shared
+         by several pickers in one form makes it overwrite what was typed. The
+         value reaches the form through onFileChosen instead. -->
     <BaseInput
-      name="file-path"
+      name=""
+      aria-label={actionLabel}
       label={actionLabel}
       placeholder={serverPlaceholder ??
         (variant === "certificate" ? "/certs/ca.pem" : "/data")}

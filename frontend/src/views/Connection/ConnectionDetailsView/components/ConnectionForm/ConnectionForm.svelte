@@ -336,14 +336,16 @@
 
   {#if isSslTls}
     {#if $data.isCertsEnabled}
-      <div class="-mt-3 space-y-2">
+      <!-- Typed paths have a floating label above the box, so they need more
+           room between rows than the browse buttons do. -->
+      <div class={$envStore.isServerMode ? "space-y-5" : "-mt-3 space-y-2"}>
         <FilePathPicker
           disabled={isAllFieldsDisabled}
           variant="certificate"
           actionLabel="Add CA Certificate"
           valueLabel="CA"
           serverPlaceholder="/certs/ca.pem"
-          defaultValue={certCa ?? undefined}
+          defaultValue={$data.certCa ?? certCa ?? undefined}
           onFileChosen={(filePath) => setFields("certCa", filePath, true)}
           onFileRemoved={() => {
             setFields("certCa", "", true);
@@ -355,7 +357,7 @@
           actionLabel="Add Client Certificate"
           valueLabel="Client"
           serverPlaceholder="/certs/client.pem"
-          defaultValue={certClient ?? undefined}
+          defaultValue={$data.certClient ?? certClient ?? undefined}
           onFileChosen={(filePath) => setFields("certClient", filePath, true)}
           onFileRemoved={() => {
             setFields("certClient", "", true);
@@ -367,7 +369,7 @@
           actionLabel="Add Client Key"
           valueLabel="Client Key"
           serverPlaceholder="/certs/client.key"
-          defaultValue={certClientKey ?? undefined}
+          defaultValue={$data.certClientKey ?? certClientKey ?? undefined}
           onFileChosen={(filePath) =>
             setFields("certClientKey", filePath, true)}
           onFileRemoved={() => {
